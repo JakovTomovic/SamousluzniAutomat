@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Artikal.cs" />
+    <Compile Include="Automat.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
