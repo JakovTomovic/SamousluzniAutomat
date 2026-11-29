@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Drawing.Drawing2D;
 
 namespace Samousluzni_Automat
 {
@@ -31,12 +32,6 @@ namespace Samousluzni_Automat
             LineAlignment = StringAlignment.Center
         };
 
-        private static readonly Color[] paleta =
-        {
-            Color.Orange, Color.IndianRed, Color.Gold, Color.MediumSeaGreen,
-            Color.CornflowerBlue, Color.MediumOrchid, Color.Tomato, Color.Teal
-        };
-
         public Form1()
         {
             InitializeComponent();
@@ -47,13 +42,27 @@ namespace Samousluzni_Automat
 
             automat = new Automat(4, 4);
             NapuniAutomat();
+            UcitajSlike();
         }
 
         private Rectangle Celija(int polica, int pozicija)
         {
             int sirina = vitrina.Width / automat.BrojPozicija;
-            int visina = vitrina.Height / automat.BrojPozicija;
+            int visina = vitrina.Height / automat.BrojPolica;
             return new Rectangle(vitrina.X + (pozicija - 1) * sirina, vitrina.Y + (polica - 1) * visina, sirina, visina);
+        }
+
+        //Slike:
+        private Dictionary<int, Image> slike = new Dictionary<int, Image>();
+        private void UcitajSlike()
+        {
+            slike[1] = Properties.Resources.rosa;
+            slike[2] = Properties.Resources.smoki;
+            slike[3] = Properties.Resources.cips;
+            slike[4] = Properties.Resources.kola;
+            slike[5] = Properties.Resources.fanta;
+            slike[6] = Properties.Resources.bananica;
+            slike[7] = Properties.Resources.grisine;
         }
 
         //Artikli u automatu:
@@ -86,13 +95,25 @@ namespace Samousluzni_Automat
             
         }
 
+        private void CrtajSliku(Graphics g, Image slika, Rectangle okvir)
+        {
+            float skala = Math.Min((float)okvir.Width / slika.Width,
+                                   (float)okvir.Height / slika.Height);
+            int sirina = (int)(slika.Width * skala);
+            int visina = (int)(slika.Height * skala);
+            g.DrawImage(slika,
+                        okvir.X + (okvir.Width - sirina) / 2,
+                        okvir.Y + (okvir.Height - visina) / 2,
+                        sirina, visina);
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
             Graphics g = e.Graphics;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
 
             g.FillRectangle(Brushes.DarkSlateGray, telo);
-
             g.FillRectangle(Brushes.AliceBlue, vitrina);
 
             for (int p = 1; p <= automat.BrojPolica; p++)
@@ -105,10 +126,7 @@ namespace Samousluzni_Automat
                     if (a != null)
                     {
                         Rectangle r = new Rectangle(c.X + 8, c.Y + 8, c.Width - 16, c.Height - 38);
-                        using (SolidBrush b = new SolidBrush(paleta[a.Id % paleta.Length]))
-                            g.FillRectangle(b, r);
-                        g.DrawRectangle(Pens.Black, r);
-                        g.DrawString(a.Naziv, fontMali, Brushes.Black, r, centar);
+                        CrtajSliku(g, slike[a.Id], r);
 
                         g.DrawString(a.VratiCenu() + " din", fontMali, Brushes.Black, c.X + 6, c.Bottom - 26);
                         g.DrawString("x" + automat.KolicinaNa(p, q), fontMali, Brushes.DimGray, c.X + 6, c.Bottom - 14);

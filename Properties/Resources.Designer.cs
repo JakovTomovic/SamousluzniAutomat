@@ -103,9 +103,9 @@ namespace Samousluzni_Automat.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap koka_kola {
+        internal static System.Drawing.Bitmap kola {
             get {
-                object obj = ResourceManager.GetObject("koka kola", resourceCulture);
+                object obj = ResourceManager.GetObject("kola", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
