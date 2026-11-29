@@ -14,6 +14,7 @@ namespace Samousluzni_Automat
     {
         private Automat automat;
 
+        //Dimenzije:
         private Rectangle telo = new Rectangle(20, 20, 412, 580);
         private Rectangle vitrina = new Rectangle(40, 60, 296, 400);
         private Rectangle displej = new Rectangle(348, 60, 72, 40);
@@ -23,7 +24,6 @@ namespace Samousluzni_Automat
         private Rectangle izlazKusur = new Rectangle(348, 480, 72, 100);
         private Font fontSrednji = new Font("Segoe UI", 10, FontStyle.Bold);
         private Font fontDispleja = new Font("Consolas", 14, FontStyle.Bold);
-
         private Font fontMali = new Font("Segoe UI", 8);
         private StringFormat centar = new StringFormat
         {
@@ -33,9 +33,9 @@ namespace Samousluzni_Automat
 
         private static readonly Color[] paleta =
         {
-    Color.Orange, Color.IndianRed, Color.Gold, Color.MediumSeaGreen,
-    Color.CornflowerBlue, Color.MediumOrchid, Color.Tomato, Color.Teal
-};
+            Color.Orange, Color.IndianRed, Color.Gold, Color.MediumSeaGreen,
+            Color.CornflowerBlue, Color.MediumOrchid, Color.Tomato, Color.Teal
+        };
 
         public Form1()
         {
@@ -56,24 +56,34 @@ namespace Samousluzni_Automat
             return new Rectangle(vitrina.X + (pozicija - 1) * sirina, vitrina.Y + (polica - 1) * visina, sirina, visina);
         }
 
+        //Artikli u automatu:
         private void NapuniAutomat()
         {
             DayOfWeek danas = DateTime.Today.DayOfWeek;
             DayOfWeek sutra = (DayOfWeek)(((int)danas + 1) % 7);
+            DayOfWeek prekosutra = (DayOfWeek)(((int)danas + 2) % 7);
+
 
             Artikal rosa = new Artikal(1, "Rosa", DateTime.Today.AddMonths(3), 100, danas, 20);
             Artikal smoki = new Artikal(2, "Smoki", DateTime.Today.AddMonths(4), 50, sutra, 10);
             Artikal cips = new Artikal(3, "Cips", DateTime.Today.AddMonths(2), 120, sutra, 0);
             Artikal kola = new Artikal(4, "Coca cola", DateTime.Today.AddMonths(5), 110, sutra, 10);
             Artikal fanta = new Artikal(5, "Fanta", DateTime.Today.AddMonths(6), 80, sutra, 10);
-            Artikal banana = new Artikal(6, "Krem banana", DateTime.Today.AddMonths(3), 30, sutra, 0);
+            Artikal bananica = new Artikal(6, "Krem banana", DateTime.Today.AddMonths(3), 30, sutra, 0);
+            Artikal grisine = new Artikal(7, "Grisine", DateTime.Today.AddMonths(1), 90, prekosutra, 30);
 
-            for (int i = 0; i < 6; i++) automat.StaviArtikal(rosa, 1, 1);
+            for (int i = 0; i < 5; i++) automat.StaviArtikal(grisine, 1, 1);
             for (int i = 0; i < 5; i++) automat.StaviArtikal(smoki, 1, 2);
             for (int i = 0; i < 4; i++) automat.StaviArtikal(cips, 1, 3);
+            for (int i = 0; i < 6; i++) automat.StaviArtikal(rosa, 1, 4);
             for (int i = 0; i < 6; i++) automat.StaviArtikal(kola, 2, 1);
             for (int i = 0; i < 3; i++) automat.StaviArtikal(fanta, 2, 2);
-            for (int i = 0; i < 5; i++) automat.StaviArtikal(banana, 2, 3);
+            for (int i = 0; i < 5; i++) automat.StaviArtikal(bananica, 2, 3);
+            for (int i = 0; i < 3; i++) automat.StaviArtikal(rosa, 2, 4);
+            for (int i = 0; i < 2; i++) automat.StaviArtikal(grisine, 3, 1);
+            for (int i = 0; i < 5; i++) automat.StaviArtikal(rosa, 3, 2);
+            for (int i = 0; i < 6; i++) automat.StaviArtikal(rosa, 4, 1);
+            
         }
 
         protected override void OnPaint(PaintEventArgs e)
