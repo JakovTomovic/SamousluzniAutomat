@@ -171,15 +171,6 @@ namespace Samousluzni_Automat
             lblSifra.Text = "";
         }
 
-        // Poveži ovaj događaj (Click) na sve dugmiće za novac (5, 10, 20, 50, 100)
-        private void Novcanica_Click(object sender, EventArgs e)
-        {
-            Button kliknutiNovac = (Button)sender;
-            int apoen = int.Parse(kliknutiNovac.Text);
-
-            lblPoruka.Text = automat.UbaciNovcanicu(apoen);
-            OsveziPrikaz();
-        }
         private void TasterBroj_click(object sender, EventArgs e)
         {
             if (unetaSifra.Length < 2)
@@ -214,7 +205,32 @@ namespace Samousluzni_Automat
             OsveziPrikaz();
         }
 
+        private void Novcanica_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+
+        }
+
         private void pictureBox4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox5_Click(object sender, EventArgs e)
         {
 
         }
