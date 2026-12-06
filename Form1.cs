@@ -85,7 +85,7 @@ namespace Samousluzni_Automat
                         Top = pb.Bottom + 2,
                         Font = new Font("Segoe UI", 9, FontStyle.Bold),
                         TextAlign = ContentAlignment.TopCenter,
-                        BackColor = Color.AliceBlue 
+                        BackColor = panel2.BackColor
                     };
 
                     poljaSlike[p - 1, q - 1] = pb;
@@ -115,7 +115,7 @@ namespace Samousluzni_Automat
                     else
                     {
                         poljaSlike[p - 1, q - 1].Image = null;
-                        poljaTekst[p - 1, q - 1].Text = "[Prazno]";
+                        poljaTekst[p - 1, q - 1].Text = "Prazno";
                     }
                 }
             }
