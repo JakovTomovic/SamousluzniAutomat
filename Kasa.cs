@@ -54,6 +54,7 @@ namespace Samousluzni_Automat
                 return 0;
         }
 
+        //Dinamicko programiranje:
         public string VratiKusur()
         {
             if (Kredit == 0)
