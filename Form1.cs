@@ -41,7 +41,7 @@ namespace Samousluzni_Automat
             slike[6] = Properties.Resources.bananica;
             slike[7] = Properties.Resources.grisine;
         }
-
+        private string unetaSifra = "";
         private PictureBox[,] poljaSlike;
         private Label[,] poljaTekst;
 
@@ -124,6 +124,8 @@ namespace Samousluzni_Automat
             {
                 lblKreditIznos.Text = automat.Kredit.ToString();
             }
+
+            lblKredit.Text = automat.Kredit + " din";
         }
         private void NapuniAutomat()
         {
@@ -155,6 +157,64 @@ namespace Samousluzni_Automat
         }
 
         private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void btnObrisi_Click(object sender, EventArgs e)
+        {
+            unetaSifra = "";
+            lblSifra.Text = "";
+        }
+
+        // Poveži ovaj događaj (Click) na sve dugmiće za novac (5, 10, 20, 50, 100)
+        private void Novcanica_Click(object sender, EventArgs e)
+        {
+            Button kliknutiNovac = (Button)sender;
+            int apoen = int.Parse(kliknutiNovac.Text);
+
+            lblPoruka.Text = automat.UbaciNovcanicu(apoen);
+            OsveziPrikaz();
+        }
+        private void TasterBroj_click(object sender, EventArgs e)
+        {
+            if (unetaSifra.Length < 2)
+            {
+                Button kliknutiTaster = (Button)sender;
+                unetaSifra += kliknutiTaster.Text;
+                lblSifra.Text = unetaSifra;
+            }
+        }
+
+        private void btnKupi_Click_1(object sender, EventArgs e)
+        {
+            if (unetaSifra.Length != 2)
+            {
+                lblPoruka.Text = "Unesite dvocifrenu sifru (polica i pozicija, npr. 12).";
+                return;
+            }
+
+            int polica = int.Parse(unetaSifra[0].ToString());
+            int pozicija = int.Parse(unetaSifra[1].ToString());
+
+            lblPoruka.Text = automat.KupiArtikal(polica, pozicija);
+
+            unetaSifra = "";
+            lblSifra.Text = "";
+            OsveziPrikaz();
+        }
+
+        private void btnKusur_Click_1(object sender, EventArgs e)
+        {
+            lblPoruka.Text = automat.UzmiKusur();
+            OsveziPrikaz();
+        }
+
+        private void pictureBox4_Click(object sender, EventArgs e)
         {
 
         }
