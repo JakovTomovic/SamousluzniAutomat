@@ -18,6 +18,13 @@ namespace Samousluzni_Automat
         public Form1()
         {
             InitializeComponent();
+
+            PostaviProvidnoDugme(btn100, pb100);
+            PostaviProvidnoDugme(btn50, pb50);   // ako se zove drugačije (npr. pictureBox3), upiši to ime
+            PostaviProvidnoDugme(btn20, pb20);   // upiši tačno ime PictureBox-a za 20 din
+            PostaviProvidnoDugme(btn10, pb10);   // upiši tačno ime PictureBox-a za 10 din
+            PostaviProvidnoDugme(btn5, pb5);     // upiši tačno ime PictureBox-a za 5 din
+
             ClientSize = new Size(800, 780);
             DoubleBuffered = true;
             Text = "Samousluzni automat";
@@ -29,7 +36,19 @@ namespace Samousluzni_Automat
             InicijalizujVitrinu();
             OsveziPrikaz();
         }
-        
+
+        private void PostaviProvidnoDugme(Button btn, PictureBox pb)
+        {
+            Point pozicijaNaSlici = pb.PointToClient(btn.Parent.PointToScreen(btn.Location));
+            btn.Parent = pb;
+            btn.Location = pozicijaNaSlici;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.BackColor = Color.Transparent;
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(45, Color.White);
+            btn.FlatAppearance.MouseDownBackColor = Color.FromArgb(90, Color.White);
+        }
+
         private Dictionary<int, Image> slike = new Dictionary<int, Image>();
         private void UcitajSlike()
         {
@@ -210,27 +229,19 @@ namespace Samousluzni_Automat
 
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void Novac_click(object sender, EventArgs e)
         {
+            Control kliknutiNovac = (Control)sender;
 
+            if (kliknutiNovac.Tag == null) return;
+
+            int apoen = int.Parse(kliknutiNovac.Tag.ToString());
+
+            lblPoruka.Text = automat.UbaciNovcanicu(apoen);
+            OsveziPrikaz();
         }
 
-        private void pictureBox2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox5_Click(object sender, EventArgs e)
+        private void pbNovac(object sender, EventArgs e)
         {
 
         }
