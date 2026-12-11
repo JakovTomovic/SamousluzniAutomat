@@ -20,10 +20,10 @@ namespace Samousluzni_Automat
             InitializeComponent();
 
             PostaviProvidnoDugme(btn100, pb100);
-            PostaviProvidnoDugme(btn50, pb50);   // ako se zove drugačije (npr. pictureBox3), upiši to ime
-            PostaviProvidnoDugme(btn20, pb20);   // upiši tačno ime PictureBox-a za 20 din
-            PostaviProvidnoDugme(btn10, pb10);   // upiši tačno ime PictureBox-a za 10 din
-            PostaviProvidnoDugme(btn5, pb5);     // upiši tačno ime PictureBox-a za 5 din
+            PostaviProvidnoDugme(btn50, pb50);   
+            PostaviProvidnoDugme(btn20, pb20);
+            PostaviProvidnoDugme(btn10, pb10);  
+            PostaviProvidnoDugme(btn5, pb5);     
 
             ClientSize = new Size(800, 780);
             DoubleBuffered = true;
@@ -88,7 +88,7 @@ namespace Samousluzni_Automat
                     PictureBox pb = new PictureBox
                     {
                         Width = 70,
-                        Height = 85,
+                        Height = 75,
                         Left = pocetniX + (q - 1) * razmakX,
                         Top = pocetniY + (p - 1) * razmakY,
                         SizeMode = PictureBoxSizeMode.Zoom,
@@ -99,7 +99,7 @@ namespace Samousluzni_Automat
                     Label lbl = new Label
                     {
                         Width = 90,
-                        Height = 40,
+                        Height = 50,
                         Left = pb.Left - 10,
                         Top = pb.Bottom + 2,
                         Font = new Font("Segoe UI", 9, FontStyle.Bold),
@@ -129,7 +129,7 @@ namespace Samousluzni_Automat
                     if (a != null)
                     {
                         poljaSlike[p - 1, q - 1].Image = slike[a.Id];
-                        poljaTekst[p - 1, q - 1].Text = $"{a.VratiCenu()} din\nKol: {automat.KolicinaNa(p, q)}";
+                        poljaTekst[p - 1, q - 1].Text = $"Šifra: {a.Sifra}\n{a.VratiCenu()} din\nKol: {automat.KolicinaNa(p, q)}";
                     }
                     else
                     {
@@ -152,14 +152,13 @@ namespace Samousluzni_Automat
             DayOfWeek sutra = (DayOfWeek)(((int)danas + 1) % 7);
             DayOfWeek prekosutra = (DayOfWeek)(((int)danas + 2) % 7);
 
-
-            Artikal rosa = new Artikal(1, "Rosa", DateTime.Today.AddMonths(3), 100, danas, 20);
-            Artikal smoki = new Artikal(2, "Smoki", DateTime.Today.AddMonths(4), 50, sutra, 10);
-            Artikal cips = new Artikal(3, "Cips", DateTime.Today.AddMonths(2), 120, sutra, 0);
-            Artikal kola = new Artikal(4, "Coca cola", DateTime.Today.AddMonths(5), 110, sutra, 10);
-            Artikal fanta = new Artikal(5, "Fanta", DateTime.Today.AddMonths(6), 80, sutra, 10);
-            Artikal bananica = new Artikal(6, "Krem banana", DateTime.Today.AddMonths(3), 30, sutra, 0);
-            Artikal grisine = new Artikal(7, "Grisine", DateTime.Today.AddMonths(1), 90, prekosutra, 30);
+            Artikal rosa = new Artikal(1, "11", "Rosa", DateTime.Today.AddMonths(3), 100, danas, 20);
+            Artikal smoki = new Artikal(2, "22", "Smoki", DateTime.Today.AddMonths(4), 50, sutra, 10);
+            Artikal cips = new Artikal(3, "33", "Cips", DateTime.Today.AddMonths(2), 120, sutra, 0);
+            Artikal kola = new Artikal(4, "44", "Coca cola", DateTime.Today.AddMonths(5), 110, sutra, 10);
+            Artikal fanta = new Artikal(5, "55", "Fanta", DateTime.Today.AddMonths(6), 80, sutra, 10);
+            Artikal bananica = new Artikal(6, "66", "Krem banana", DateTime.Today.AddMonths(3), 30, sutra, 0);
+            Artikal grisine = new Artikal(7, "77", "Grisine", DateTime.Today.AddMonths(1), 90, prekosutra, 30);
 
             for (int i = 0; i < 5; i++) automat.StaviArtikal(grisine, 1, 1);
             for (int i = 0; i < 5; i++) automat.StaviArtikal(smoki, 1, 2);
@@ -202,16 +201,13 @@ namespace Samousluzni_Automat
 
         private void btnKupi_Click_1(object sender, EventArgs e)
         {
-            if (unetaSifra.Length != 2)
+            if (unetaSifra.Length == 0)
             {
-                lblPoruka.Text = "Unesite dvocifrenu sifru (polica i pozicija, npr. 12).";
+                lblPoruka.Text = "Unesite sifru artikla.";
                 return;
             }
 
-            int polica = int.Parse(unetaSifra[0].ToString());
-            int pozicija = int.Parse(unetaSifra[1].ToString());
-
-            lblPoruka.Text = automat.KupiArtikal(polica, pozicija);
+            lblPoruka.Text = automat.KupiArtikal(unetaSifra);
 
             unetaSifra = "";
             lblSifra.Text = "";

@@ -60,28 +60,33 @@ namespace Samousluzni_Automat
             return kasa.PrimiNovcanicu(apoen);
         }
 
-        public string KupiArtikal(int polica, int pozicija)
+        public string KupiArtikal(string trazenaSifra)
         {
-            if (!ValidnaPozicija(polica, pozicija))
-                return "Ne postoji ta pozicija";
+            for (int p = 1; p <= BrojPolica; p++)
+            {
+                for (int q = 1; q <= BrojPozicija; q++)
+                {
+                    Artikal a = PrviArtikal(p, q);
 
-            Queue<Artikal> red = pozicije[polica - 1, pozicija - 1];
+                    if (a != null && a.Sifra == trazenaSifra)
+                    {
+                        if (KolicinaNa(p, q) == 0)
+                            continue;
 
-            while (red.Count > 0 && red.Peek().JeIstekao())
-                red.Dequeue();
+                        if (kasa.UmanjiKredit((int)a.VratiCenu()))
+                        {
+                            pozicije[p - 1, q - 1].Dequeue();
+                            return $"Uspesno ste kupili {a.Naziv}.";
+                        }
+                        else
+                        {
+                            return $"Nemate dovoljno kredita za {a.Naziv}.";
+                        }
+                    }
+                }
+            }
 
-            if (red.Count == 0)
-                return "Zao nam je, taj artikal je potrosen";
-
-            Artikal artikal = red.Peek();
-            int cena = (int)Math.Ceiling(artikal.VratiCenu());
-
-            if (kasa.Kredit < cena)
-                return "Nemate dovoljno kredita. Kredit:" + kasa.Kredit + ", Cena artikla: " + cena;
-
-            red.Dequeue();
-            kasa.UmanjiKredit(cena);
-            return "Kupili ste " + artikal.Naziv + " Kredit:" + kasa.Kredit;
+            return "Nepostojeca sifra ili artikla nema na stanju.";
         }
 
         public string UzmiKusur()

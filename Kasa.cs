@@ -123,7 +123,7 @@ namespace Samousluzni_Automat
             }
 
             Kredit = 0;
-            return poruka + " Kredit: 0";
+            return poruka + "\nKredit: 0";
         }
     }
 }

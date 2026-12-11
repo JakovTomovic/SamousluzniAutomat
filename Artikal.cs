@@ -11,13 +11,15 @@ namespace Samousluzni_Automat
         public int Id { get; private set; }
         public string Naziv { get; private set; }
         public DateTime RokTrajanja { get; private set; }
-        public decimal Cena { get; private set; }
-        public DayOfWeek DanPopusta { get; private set; }
-        public int ProcenatPopusta { get; private set; }
-        public Artikal(int id, string naziv, DateTime rokTrajanja, decimal cena, DayOfWeek danPopusta, int procenatPopusta)
+        public decimal Cena { get; set; }
+        public DayOfWeek DanPopusta { get; set; }
+        public int ProcenatPopusta { get; set; }
+        public string Sifra { get; private set; }
+        public Artikal(int id, string sifra, string naziv, DateTime rokTrajanja, decimal cena, DayOfWeek danPopusta, int procenatPopusta)
         {
             Id = id;
             Naziv = naziv;
+            Sifra = sifra;
             RokTrajanja = rokTrajanja;
             Cena = cena;
             DanPopusta = danPopusta;
