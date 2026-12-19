@@ -93,6 +93,16 @@ namespace Samousluzni_Automat.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _200_lice {
+            get {
+                object obj = ResourceManager.GetObject("200_lice", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap _50_dinara {
             get {
                 object obj = ResourceManager.GetObject("50_dinara", resourceCulture);

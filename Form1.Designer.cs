@@ -52,24 +52,28 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.pb100 = new System.Windows.Forms.PictureBox();
-            this.pb10 = new System.Windows.Forms.PictureBox();
-            this.pb20 = new System.Windows.Forms.PictureBox();
-            this.pb50 = new System.Windows.Forms.PictureBox();
-            this.pb5 = new System.Windows.Forms.PictureBox();
             this.btn100 = new System.Windows.Forms.Button();
             this.btn50 = new System.Windows.Forms.Button();
             this.btn5 = new System.Windows.Forms.Button();
             this.btn20 = new System.Windows.Forms.Button();
             this.btn10 = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
+            this.btnAdmin = new System.Windows.Forms.Button();
+            this.pb200 = new System.Windows.Forms.PictureBox();
+            this.pb100 = new System.Windows.Forms.PictureBox();
+            this.pb50 = new System.Windows.Forms.PictureBox();
+            this.pb20 = new System.Windows.Forms.PictureBox();
+            this.pb5 = new System.Windows.Forms.PictureBox();
+            this.pb10 = new System.Windows.Forms.PictureBox();
+            this.btn200 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pb200)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb100)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb10)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb20)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb50)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb20)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb10)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -326,67 +330,11 @@
             this.panel4.Size = new System.Drawing.Size(540, 10);
             this.panel4.TabIndex = 1;
             // 
-            // pb100
-            // 
-            this.pb100.Image = global::Samousluzni_Automat.Properties.Resources._100_Dinara_2000;
-            this.pb100.Location = new System.Drawing.Point(941, 47);
-            this.pb100.Name = "pb100";
-            this.pb100.Size = new System.Drawing.Size(197, 122);
-            this.pb100.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pb100.TabIndex = 1;
-            this.pb100.TabStop = false;
-            // 
-            // pb10
-            // 
-            this.pb10.Image = global::Samousluzni_Automat.Properties.Resources._10_Dinara;
-            this.pb10.Location = new System.Drawing.Point(1149, 170);
-            this.pb10.Name = "pb10";
-            this.pb10.Size = new System.Drawing.Size(197, 99);
-            this.pb10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pb10.TabIndex = 2;
-            this.pb10.TabStop = false;
-            this.pb10.Tag = "10";
-            this.pb10.Click += new System.EventHandler(this.pbNovac);
-            // 
-            // pb20
-            // 
-            this.pb20.Image = global::Samousluzni_Automat.Properties.Resources._20_Dinara;
-            this.pb20.Location = new System.Drawing.Point(943, 170);
-            this.pb20.Name = "pb20";
-            this.pb20.Size = new System.Drawing.Size(195, 99);
-            this.pb20.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pb20.TabIndex = 3;
-            this.pb20.TabStop = false;
-            this.pb20.Tag = "20";
-            this.pb20.Click += new System.EventHandler(this.pbNovac);
-            // 
-            // pb50
-            // 
-            this.pb50.Image = global::Samousluzni_Automat.Properties.Resources._50_dinara;
-            this.pb50.Location = new System.Drawing.Point(1144, 39);
-            this.pb50.Name = "pb50";
-            this.pb50.Size = new System.Drawing.Size(195, 137);
-            this.pb50.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pb50.TabIndex = 4;
-            this.pb50.TabStop = false;
-            this.pb50.Click += new System.EventHandler(this.pbNovac);
-            // 
-            // pb5
-            // 
-            this.pb5.Image = global::Samousluzni_Automat.Properties.Resources._5dinara;
-            this.pb5.Location = new System.Drawing.Point(1069, 274);
-            this.pb5.Name = "pb5";
-            this.pb5.Size = new System.Drawing.Size(126, 58);
-            this.pb5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pb5.TabIndex = 5;
-            this.pb5.TabStop = false;
-            this.pb5.Click += new System.EventHandler(this.pbNovac);
-            // 
             // btn100
             // 
             this.btn100.FlatAppearance.BorderSize = 0;
             this.btn100.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn100.Location = new System.Drawing.Point(941, 63);
+            this.btn100.Location = new System.Drawing.Point(1132, 63);
             this.btn100.Name = "btn100";
             this.btn100.Size = new System.Drawing.Size(197, 103);
             this.btn100.TabIndex = 7;
@@ -398,7 +346,7 @@
             // 
             this.btn50.FlatAppearance.BorderSize = 0;
             this.btn50.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn50.Location = new System.Drawing.Point(1144, 60);
+            this.btn50.Location = new System.Drawing.Point(941, 171);
             this.btn50.Name = "btn50";
             this.btn50.Size = new System.Drawing.Size(195, 109);
             this.btn50.TabIndex = 8;
@@ -410,7 +358,7 @@
             // 
             this.btn5.FlatAppearance.BorderSize = 0;
             this.btn5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn5.Location = new System.Drawing.Point(1101, 275);
+            this.btn5.Location = new System.Drawing.Point(1200, 279);
             this.btn5.Name = "btn5";
             this.btn5.Size = new System.Drawing.Size(61, 62);
             this.btn5.TabIndex = 9;
@@ -422,7 +370,7 @@
             // 
             this.btn20.FlatAppearance.BorderSize = 0;
             this.btn20.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn20.Location = new System.Drawing.Point(941, 175);
+            this.btn20.Location = new System.Drawing.Point(1132, 171);
             this.btn20.Name = "btn20";
             this.btn20.Size = new System.Drawing.Size(197, 100);
             this.btn20.TabIndex = 10;
@@ -434,7 +382,7 @@
             // 
             this.btn10.FlatAppearance.BorderSize = 0;
             this.btn10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn10.Location = new System.Drawing.Point(1149, 175);
+            this.btn10.Location = new System.Drawing.Point(941, 261);
             this.btn10.Name = "btn10";
             this.btn10.Size = new System.Drawing.Size(195, 99);
             this.btn10.TabIndex = 11;
@@ -445,17 +393,108 @@
             // label2
             // 
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label2.Location = new System.Drawing.Point(945, 13);
+            this.label2.Location = new System.Drawing.Point(937, 21);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(409, 23);
             this.label2.TabIndex = 12;
             this.label2.Text = "Odaberite novcanicu(klikom na nju):";
+            // 
+            // btnAdmin
+            // 
+            this.btnAdmin.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.btnAdmin.Location = new System.Drawing.Point(1046, 712);
+            this.btnAdmin.Name = "btnAdmin";
+            this.btnAdmin.Size = new System.Drawing.Size(159, 46);
+            this.btnAdmin.TabIndex = 13;
+            this.btnAdmin.Text = "Admin";
+            this.btnAdmin.UseVisualStyleBackColor = true;
+            this.btnAdmin.Click += new System.EventHandler(this.btnAdmin_Click);
+            // 
+            // pb200
+            // 
+            this.pb200.Image = global::Samousluzni_Automat.Properties.Resources._200_lice;
+            this.pb200.Location = new System.Drawing.Point(941, 47);
+            this.pb200.Name = "pb200";
+            this.pb200.Size = new System.Drawing.Size(185, 122);
+            this.pb200.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb200.TabIndex = 14;
+            this.pb200.TabStop = false;
+            this.pb200.Tag = "200";
+            // 
+            // pb100
+            // 
+            this.pb100.Image = global::Samousluzni_Automat.Properties.Resources._100_Dinara_2000;
+            this.pb100.Location = new System.Drawing.Point(1132, 47);
+            this.pb100.Name = "pb100";
+            this.pb100.Size = new System.Drawing.Size(197, 122);
+            this.pb100.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb100.TabIndex = 1;
+            this.pb100.TabStop = false;
+            // 
+            // pb50
+            // 
+            this.pb50.Image = global::Samousluzni_Automat.Properties.Resources._50_dinara;
+            this.pb50.Location = new System.Drawing.Point(941, 143);
+            this.pb50.Name = "pb50";
+            this.pb50.Size = new System.Drawing.Size(195, 128);
+            this.pb50.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb50.TabIndex = 4;
+            this.pb50.TabStop = false;
+            this.pb50.Click += new System.EventHandler(this.pbNovac);
+            // 
+            // pb20
+            // 
+            this.pb20.Image = global::Samousluzni_Automat.Properties.Resources._20_Dinara;
+            this.pb20.Location = new System.Drawing.Point(1132, 172);
+            this.pb20.Name = "pb20";
+            this.pb20.Size = new System.Drawing.Size(195, 99);
+            this.pb20.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb20.TabIndex = 3;
+            this.pb20.TabStop = false;
+            this.pb20.Tag = "20";
+            this.pb20.Click += new System.EventHandler(this.pbNovac);
+            // 
+            // pb5
+            // 
+            this.pb5.Image = global::Samousluzni_Automat.Properties.Resources._5dinara;
+            this.pb5.Location = new System.Drawing.Point(1168, 278);
+            this.pb5.Name = "pb5";
+            this.pb5.Size = new System.Drawing.Size(126, 58);
+            this.pb5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb5.TabIndex = 5;
+            this.pb5.TabStop = false;
+            this.pb5.Click += new System.EventHandler(this.pbNovac);
+            // 
+            // pb10
+            // 
+            this.pb10.Image = global::Samousluzni_Automat.Properties.Resources._10_Dinara;
+            this.pb10.Location = new System.Drawing.Point(941, 261);
+            this.pb10.Name = "pb10";
+            this.pb10.Size = new System.Drawing.Size(197, 99);
+            this.pb10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb10.TabIndex = 2;
+            this.pb10.TabStop = false;
+            this.pb10.Tag = "10";
+            this.pb10.Click += new System.EventHandler(this.pbNovac);
+            // 
+            // btn200
+            // 
+            this.btn200.Location = new System.Drawing.Point(941, 63);
+            this.btn200.Name = "btn200";
+            this.btn200.Size = new System.Drawing.Size(185, 93);
+            this.btn200.TabIndex = 15;
+            this.btn200.Tag = "200";
+            this.btn200.UseVisualStyleBackColor = true;
+            this.btn200.Click += new System.EventHandler(this.Novac_click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1358, 897);
+            this.Controls.Add(this.btn200);
+            this.Controls.Add(this.pb200);
+            this.Controls.Add(this.btnAdmin);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.pb100);
             this.Controls.Add(this.pb50);
@@ -474,11 +513,12 @@
             this.Click += new System.EventHandler(this.TasterBroj_click);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pb200)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb100)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb10)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb20)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb50)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb20)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb10)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -520,5 +560,8 @@
         private System.Windows.Forms.Button btn20;
         private System.Windows.Forms.Button btn10;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button btnAdmin;
+        private System.Windows.Forms.PictureBox pb200;
+        private System.Windows.Forms.Button btn200;
     }
 }

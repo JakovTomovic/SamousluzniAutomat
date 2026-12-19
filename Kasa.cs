@@ -8,7 +8,7 @@ namespace Samousluzni_Automat
 {
     public class Kasa
     {
-        public static readonly int[] Apoeni = { 100, 50, 20, 10, 5 };
+        public static readonly int[] Apoeni = { 200, 100, 50, 20, 10, 5 };
         private Dictionary<int, int> stanje;
         public int Kredit { get; private set; }
 

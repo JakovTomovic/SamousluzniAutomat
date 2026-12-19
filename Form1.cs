@@ -19,6 +19,7 @@ namespace Samousluzni_Automat
         {
             InitializeComponent();
 
+            PostaviProvidnoDugme(btn200, pb200);
             PostaviProvidnoDugme(btn100, pb100);
             PostaviProvidnoDugme(btn50, pb50);   
             PostaviProvidnoDugme(btn20, pb20);
@@ -240,6 +241,13 @@ namespace Samousluzni_Automat
         private void pbNovac(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnAdmin_Click(object sender, EventArgs e)
+        {
+            FormAdmin adminForma = new FormAdmin(automat);
+            adminForma.ShowDialog(); 
+            OsveziPrikaz();
         }
     }
 }
