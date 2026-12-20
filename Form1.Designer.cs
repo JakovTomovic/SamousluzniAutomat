@@ -370,7 +370,7 @@
             // 
             this.btn20.FlatAppearance.BorderSize = 0;
             this.btn20.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn20.Location = new System.Drawing.Point(1132, 171);
+            this.btn20.Location = new System.Drawing.Point(1132, 155);
             this.btn20.Name = "btn20";
             this.btn20.Size = new System.Drawing.Size(197, 100);
             this.btn20.TabIndex = 10;
@@ -445,7 +445,7 @@
             // pb20
             // 
             this.pb20.Image = global::Samousluzni_Automat.Properties.Resources._20_Dinara;
-            this.pb20.Location = new System.Drawing.Point(1132, 172);
+            this.pb20.Location = new System.Drawing.Point(1132, 156);
             this.pb20.Name = "pb20";
             this.pb20.Size = new System.Drawing.Size(195, 99);
             this.pb20.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;

@@ -49,6 +49,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.lblStanjeKase = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -115,6 +116,7 @@
             this.btnSacuvajArtikal.TabIndex = 6;
             this.btnSacuvajArtikal.Text = "Sačuvaj izmene artikla";
             this.btnSacuvajArtikal.UseVisualStyleBackColor = true;
+            this.btnSacuvajArtikal.Click += new System.EventHandler(this.btnSacuvajArtikal_Click);
             // 
             // cmbApoen
             // 
@@ -144,6 +146,7 @@
             this.btnDodajNovac.TabIndex = 9;
             this.btnDodajNovac.Text = "Dopuni kasu";
             this.btnDodajNovac.UseVisualStyleBackColor = true;
+            this.btnDodajNovac.Click += new System.EventHandler(this.btnDodajNovac_Click);
             // 
             // label1
             // 
@@ -254,6 +257,7 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.lblStanjeKase);
             this.groupBox2.Controls.Add(this.label6);
             this.groupBox2.Controls.Add(this.cmbApoen);
             this.groupBox2.Controls.Add(this.label7);
@@ -264,10 +268,19 @@
             this.groupBox2.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.groupBox2.Size = new System.Drawing.Size(418, 364);
+            this.groupBox2.Size = new System.Drawing.Size(418, 662);
             this.groupBox2.TabIndex = 19;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Dopuna kase:";
+            // 
+            // lblStanjeKase
+            // 
+            this.lblStanjeKase.AutoSize = true;
+            this.lblStanjeKase.Location = new System.Drawing.Point(147, 437);
+            this.lblStanjeKase.Name = "lblStanjeKase";
+            this.lblStanjeKase.Size = new System.Drawing.Size(64, 25);
+            this.lblStanjeKase.TabIndex = 17;
+            this.lblStanjeKase.Text = "label9";
             // 
             // FormAdmin
             // 
@@ -313,5 +326,6 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Label lblStanjeKase;
     }
 }

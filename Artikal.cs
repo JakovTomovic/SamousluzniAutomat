@@ -31,9 +31,11 @@ namespace Samousluzni_Automat
         }
         public decimal VratiCenu(DateTime datum)
         {
+            decimal cena = Cena;
             if (datum.DayOfWeek == DanPopusta)
-                return Cena - Cena * ProcenatPopusta / 100;
-            return Cena;
+                cena = Cena - Cena * ProcenatPopusta / 100m;
+
+            return Math.Round(cena / 5m, MidpointRounding.AwayFromZero) * 5m;
         }
         public bool JeIstekao()
         {
@@ -42,6 +44,10 @@ namespace Samousluzni_Automat
         public override string ToString()
         {
             return Naziv + " - " + VratiCenu() + " din (rok: " + RokTrajanja.ToString("dd.MM.yyyy") + ")";
+        }
+        public Artikal Kopiraj()
+        {
+            return new Artikal(Id, Sifra, Naziv, RokTrajanja, Cena, DanPopusta, ProcenatPopusta);
         }
     }
 }

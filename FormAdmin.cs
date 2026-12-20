@@ -31,6 +31,23 @@ namespace Samousluzni_Automat
             cmbApoen.SelectedIndex = 0;
 
             OsveziListuArtikala();
+            OsveziStanjeKase();
+        }
+        private void OsveziStanjeKase()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("Trenutno u kasi:");
+
+            int ukupno = 0;
+            foreach (int apoen in Kasa.Apoeni)
+            {
+                int komada = automat.KolicinaNovcanica(apoen);
+                sb.AppendLine($"{apoen} din: {komada} kom");
+                ukupno += apoen * komada;
+            }
+
+            sb.AppendLine($"Ukupno: {ukupno} din");
+            lblStanjeKase.Text = sb.ToString();
         }
 
         private void OsveziListuArtikala()
@@ -45,7 +62,7 @@ namespace Samousluzni_Automat
                     Artikal a = automat.PrviArtikal(p, q);
                     if (a != null)
                     {
-                        cmbArtikli.Items.Add($"{p}-{q} | {a.Naziv} (Šifra: {a.Sifra})");
+                        cmbArtikli.Items.Add($"{p}-{q} | {a.Naziv}");
                     }
                 }
             }
@@ -60,21 +77,7 @@ namespace Samousluzni_Automat
 
         private void cmbArtikli_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbArtikli.SelectedItem == null) return;
 
-            string tekst = cmbArtikli.SelectedItem.ToString();
-            int polica = int.Parse(tekst[0].ToString());
-            int pozicija = int.Parse(tekst[2].ToString());
-
-            Artikal a = automat.PrviArtikal(polica, pozicija);
-            if (a != null)
-            {
-                txtCena.Text = a.Cena.ToString();
-                txtPopust.Text = a.ProcenatPopusta.ToString();
-                cmbDanPopusta.SelectedItem = a.DanPopusta;
-                lblTrenutnaKolicina.Text = $"Trenutno na stanju: {automat.KolicinaNa(polica, pozicija)} / {Automat.MaxPoPoziciji}";
-                txtDodajKolicinu.Text = "0";
-            }
         }
 
         private void btnSacuvajArtikal_Click(object sender, EventArgs e)
@@ -96,9 +99,8 @@ namespace Samousluzni_Automat
             Artikal a = automat.PrviArtikal(polica, pozicija);
             if (a != null)
             {
-                a.Cena = novaCena;
-                a.ProcenatPopusta = noviPopust;
-                a.DanPopusta = (DayOfWeek)cmbDanPopusta.SelectedItem;
+                DayOfWeek noviDan = (DayOfWeek)cmbDanPopusta.SelectedItem;
+                automat.IzmeniArtikleNaPoziciji(polica, pozicija, novaCena, noviPopust, noviDan);
 
                 int dodato = 0;
                 for (int i = 0; i < zaDodavanje; i++)
@@ -128,6 +130,7 @@ namespace Samousluzni_Automat
             int apoen = (int)cmbApoen.SelectedItem;
             if (automat.StaviNovac(apoen, kolicina))
             {
+                OsveziStanjeKase();
                 MessageBox.Show($"U kasu je dodato {kolicina} x {apoen} din.");
             }
             else

@@ -130,7 +130,7 @@ namespace Samousluzni_Automat
                     if (a != null)
                     {
                         poljaSlike[p - 1, q - 1].Image = slike[a.Id];
-                        poljaTekst[p - 1, q - 1].Text = $"Šifra: {a.Sifra}\n{a.VratiCenu()} din\nKol: {automat.KolicinaNa(p, q)}";
+                        poljaTekst[p - 1, q - 1].Text = $"Šifra: {p}{q}\n{a.VratiCenu()} din\nKol: {automat.KolicinaNa(p, q)}";
                     }
                     else
                     {
@@ -172,7 +172,12 @@ namespace Samousluzni_Automat
             for (int i = 0; i < 2; i++) automat.StaviArtikal(grisine, 3, 1);
             for (int i = 0; i < 5; i++) automat.StaviArtikal(rosa, 3, 2);
             for (int i = 0; i < 6; i++) automat.StaviArtikal(rosa, 4, 1);
-            
+
+            foreach (int apoen in Kasa.Apoeni)
+            {
+                automat.StaviNovac(apoen, 5);
+            }
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -202,13 +207,18 @@ namespace Samousluzni_Automat
 
         private void btnKupi_Click_1(object sender, EventArgs e)
         {
-            if (unetaSifra.Length == 0)
+            if (unetaSifra.Length != 2)
             {
-                lblPoruka.Text = "Unesite sifru artikla.";
+                lblPoruka.Text = "Unesite ispravnu poziciju (2 cifre).";
                 return;
             }
 
-            lblPoruka.Text = automat.KupiArtikal(unetaSifra);
+            // Rastavljamo string "12" na brojeve 1 i 2
+            int polica = int.Parse(unetaSifra[0].ToString());
+            int pozicija = int.Parse(unetaSifra[1].ToString());
+
+            // Pozivamo novu metodu koja prima dva int parametra
+            lblPoruka.Text = automat.KupiArtikal(polica, pozicija);
 
             unetaSifra = "";
             lblSifra.Text = "";

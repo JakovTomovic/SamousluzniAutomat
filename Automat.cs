@@ -42,6 +42,9 @@ namespace Samousluzni_Automat
 
         public string StaviArtikal(Artikal artikal, int polica, int pozicija)
         {
+            if (artikal == null)
+                return "Neispravan artikal";
+
             if (!ValidnaPozicija(polica, pozicija))
                 return "Ne postoji ta pozicija";
 
@@ -50,43 +53,51 @@ namespace Samousluzni_Automat
             if (red.Count >= MaxPoPoziciji)
                 return "Pozicija je puna";
 
-            red.Enqueue(artikal);
+            red.Enqueue(artikal.Kopiraj());
             return "Stavljen artikal: " + artikal.Naziv;
         }
 
+        public void IzmeniArtikleNaPoziciji(int polica, int pozicija, decimal novaCena, int noviPopust, DayOfWeek noviDan)
+        {
+            if (!ValidnaPozicija(polica, pozicija))
+                return;
+
+            foreach (Artikal artikal in pozicije[polica - 1, pozicija - 1])
+            {
+                artikal.Cena = novaCena;
+                artikal.ProcenatPopusta = noviPopust;
+                artikal.DanPopusta = noviDan;
+            }
+        }
 
         public string UbaciNovcanicu(int apoen)
         {
             return kasa.PrimiNovcanicu(apoen);
         }
 
-        public string KupiArtikal(string trazenaSifra)
+        public string KupiArtikal(int polica, int pozicija)
         {
-            for (int p = 1; p <= BrojPolica; p++)
+            if (!ValidnaPozicija(polica, pozicija))
+                return "Nepostojeca pozicija na automatu.";
+
+            Artikal a = PrviArtikal(polica, pozicija);
+
+            if (a == null || KolicinaNa(polica, pozicija) == 0)
             {
-                for (int q = 1; q <= BrojPozicija; q++)
-                {
-                    Artikal a = PrviArtikal(p, q);
-
-                    if (a != null && a.Sifra == trazenaSifra)
-                    {
-                        if (KolicinaNa(p, q) == 0)
-                            continue;
-
-                        if (kasa.UmanjiKredit((int)a.VratiCenu()))
-                        {
-                            pozicije[p - 1, q - 1].Dequeue();
-                            return $"Uspesno ste kupili {a.Naziv}.";
-                        }
-                        else
-                        {
-                            return $"Nemate dovoljno kredita za {a.Naziv}.";
-                        }
-                    }
-                }
+                return "Zao nam je, taj artikal je potrosen.";
             }
 
-            return "Nepostojeca sifra ili artikla nema na stanju.";
+            decimal cena = a.VratiCenu(); 
+
+            if (kasa.UmanjiKredit((int)cena)) 
+            {
+                pozicije[polica - 1, pozicija - 1].Dequeue();
+                return $"Uspesno ste kupili {a.Naziv}. Kredit: {Kredit}"; 
+            }
+            else
+            {
+                return $"Nemate dovoljno kredita. Kredit: {Kredit}, Cena artikla: {cena}"; 
+            }
         }
 
         public string UzmiKusur()
@@ -132,6 +143,10 @@ namespace Samousluzni_Automat
                 red.Dequeue();
 
             return red.Count > 0 ? red.Peek() : null;
+        }
+        public int KolicinaNovcanica(int apoen)
+        {
+            return kasa.KolicinaNovcanica(apoen);
         }
     }
 }
