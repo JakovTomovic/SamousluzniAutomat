@@ -54,7 +54,6 @@ namespace Samousluzni_Automat
                 return 0;
         }
 
-        //Dinamicko programiranje:
         public string VratiKusur()
         {
             if (Kredit == 0)
@@ -124,6 +123,18 @@ namespace Samousluzni_Automat
 
             Kredit = 0;
             return poruka + "\nKredit: 0";
+        }
+
+        public bool IzvadiNovac(int apoen, int kolicina)
+        {
+            if (!stanje.ContainsKey(apoen) || kolicina <= 0)
+                return false;
+
+            if (stanje[apoen] < kolicina)
+                return false;
+
+            stanje[apoen] -= kolicina;
+            return true;
         }
     }
 }

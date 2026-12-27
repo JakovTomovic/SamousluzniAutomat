@@ -50,6 +50,7 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.lblStanjeKase = new System.Windows.Forms.Label();
+            this.btnIzvadiNovac = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -64,6 +65,7 @@
             this.cmbArtikli.Name = "cmbArtikli";
             this.cmbArtikli.Size = new System.Drawing.Size(216, 33);
             this.cmbArtikli.TabIndex = 0;
+            this.cmbArtikli.SelectedIndexChanged += new System.EventHandler(this.cmbArtikli_SelectedIndexChanged);
             // 
             // txtCena
             // 
@@ -189,9 +191,9 @@
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label5.Location = new System.Drawing.Point(35, 453);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(145, 32);
+            this.label5.Size = new System.Drawing.Size(139, 32);
             this.label5.TabIndex = 14;
-            this.label5.Text = "Dodaj komada:";
+            this.label5.Text = "Količina (+ / -):";
             // 
             // label6
             // 
@@ -257,6 +259,7 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.btnIzvadiNovac);
             this.groupBox2.Controls.Add(this.lblStanjeKase);
             this.groupBox2.Controls.Add(this.label6);
             this.groupBox2.Controls.Add(this.cmbApoen);
@@ -271,7 +274,7 @@
             this.groupBox2.Size = new System.Drawing.Size(418, 662);
             this.groupBox2.TabIndex = 19;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Dopuna kase:";
+            this.groupBox2.Text = "Upravljanje kasom:";
             // 
             // lblStanjeKase
             // 
@@ -281,6 +284,16 @@
             this.lblStanjeKase.Size = new System.Drawing.Size(64, 25);
             this.lblStanjeKase.TabIndex = 17;
             this.lblStanjeKase.Text = "label9";
+            // 
+            // btnIzvadiNovac
+            // 
+            this.btnIzvadiNovac.Location = new System.Drawing.Point(36, 304);
+            this.btnIzvadiNovac.Name = "btnIzvadiNovac";
+            this.btnIzvadiNovac.Size = new System.Drawing.Size(349, 52);
+            this.btnIzvadiNovac.TabIndex = 18;
+            this.btnIzvadiNovac.Text = "Izvadi novac";
+            this.btnIzvadiNovac.UseVisualStyleBackColor = true;
+            this.btnIzvadiNovac.Click += new System.EventHandler(this.btnIzvadiNovac_Click);
             // 
             // FormAdmin
             // 
@@ -326,6 +339,7 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Button btnIzvadiNovac;
         private System.Windows.Forms.Label lblStanjeKase;
     }
 }

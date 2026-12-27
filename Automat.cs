@@ -10,10 +10,8 @@ namespace Samousluzni_Automat
     {
         private Queue<Artikal>[,] pozicije;
         private Kasa kasa;
-
         public int BrojPolica { get; private set; }
         public int BrojPozicija { get; private set; }
-
         public const int MaxPoPoziciji = 10;
         public int Kredit { get { return kasa.Kredit; } }
 
@@ -147,6 +145,34 @@ namespace Samousluzni_Automat
         public int KolicinaNovcanica(int apoen)
         {
             return kasa.KolicinaNovcanica(apoen);
+        }
+
+        public string IzvadiArtikal(int polica, int pozicija, int kolicina)
+        {
+            if (!ValidnaPozicija(polica, pozicija))
+                return "Ne postoji ta pozicija.";
+
+            if (kolicina <= 0)
+                return "Unesite ispravnu količinu za vađenje.";
+
+            Queue<Artikal> red = pozicije[polica - 1, pozicija - 1];
+
+            if (red.Count == 0)
+                return "Pozicija je već prazna.";
+
+            if (kolicina > red.Count)
+                return $"Na stanju ima samo {red.Count} komada.";
+
+            string naziv = red.Peek().Naziv;
+            for (int i = 0; i < kolicina; i++)
+                red.Dequeue();
+
+            return $"Izvađeno {kolicina} x {naziv}.";
+        }
+
+        public bool IzvadiNovac(int apoen, int kolicina)
+        {
+            return kasa.IzvadiNovac(apoen, kolicina);
         }
     }
 }

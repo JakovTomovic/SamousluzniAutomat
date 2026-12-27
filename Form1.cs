@@ -64,14 +64,7 @@ namespace Samousluzni_Automat
         private string unetaSifra = "";
         private PictureBox[,] poljaSlike;
         private Label[,] poljaTekst;
-
-        private Panel pnlTeloAutomata;
-        private Panel pnlVitrina;
-        private Panel pnlKontrolnaTabla;
-        private Label lblKreditNaslov;
         public Label lblKreditIznos; 
-        private Panel pnlIzlazArtikla;
-        private Panel pnlIzlazKusura;
 
         private void InicijalizujVitrinu()
         {
@@ -149,17 +142,14 @@ namespace Samousluzni_Automat
         }
         private void NapuniAutomat()
         {
-            DayOfWeek danas = DateTime.Today.DayOfWeek;
-            DayOfWeek sutra = (DayOfWeek)(((int)danas + 1) % 7);
-            DayOfWeek prekosutra = (DayOfWeek)(((int)danas + 2) % 7);
 
-            Artikal rosa = new Artikal(1, "11", "Rosa", DateTime.Today.AddMonths(3), 100, danas, 20);
-            Artikal smoki = new Artikal(2, "22", "Smoki", DateTime.Today.AddMonths(4), 50, sutra, 10);
-            Artikal cips = new Artikal(3, "33", "Cips", DateTime.Today.AddMonths(2), 120, sutra, 0);
-            Artikal kola = new Artikal(4, "44", "Coca cola", DateTime.Today.AddMonths(5), 110, sutra, 10);
-            Artikal fanta = new Artikal(5, "55", "Fanta", DateTime.Today.AddMonths(6), 80, sutra, 10);
-            Artikal bananica = new Artikal(6, "66", "Krem banana", DateTime.Today.AddMonths(3), 30, sutra, 0);
-            Artikal grisine = new Artikal(7, "77", "Grisine", DateTime.Today.AddMonths(1), 90, prekosutra, 30);
+            Artikal rosa = new Artikal(1, "11", "Rosa", DateTime.Today.AddMonths(3), 100, DayOfWeek.Tuesday, 20);
+            Artikal smoki = new Artikal(2, "22", "Smoki", DateTime.Today.AddMonths(4), 50, DayOfWeek.Wednesday, 30);
+            Artikal cips = new Artikal(3, "33", "Cips", DateTime.Today.AddMonths(2), 120, DayOfWeek.Friday, 0);
+            Artikal kola = new Artikal(4, "44", "Coca cola", DateTime.Today.AddMonths(5), 110, DayOfWeek.Saturday, 10);
+            Artikal fanta = new Artikal(5, "55", "Fanta", DateTime.Today.AddMonths(6), 80, DayOfWeek.Thursday, 10);
+            Artikal bananica = new Artikal(6, "66", "Krem banana", DateTime.Today.AddMonths(3), 30, DayOfWeek.Monday, 0);
+            Artikal grisine = new Artikal(7, "77", "Grisine", DateTime.Today.AddMonths(1), 90, DayOfWeek.Sunday, 30);
 
             for (int i = 0; i < 5; i++) automat.StaviArtikal(grisine, 1, 1);
             for (int i = 0; i < 5; i++) automat.StaviArtikal(smoki, 1, 2);
@@ -171,13 +161,17 @@ namespace Samousluzni_Automat
             for (int i = 0; i < 3; i++) automat.StaviArtikal(rosa, 2, 4);
             for (int i = 0; i < 2; i++) automat.StaviArtikal(grisine, 3, 1);
             for (int i = 0; i < 5; i++) automat.StaviArtikal(rosa, 3, 2);
-            for (int i = 0; i < 6; i++) automat.StaviArtikal(rosa, 4, 1);
+            for (int i = 0; i < 5; i++) automat.StaviArtikal(bananica, 3, 3);
+            for (int i = 0; i < 3; i++) automat.StaviArtikal(cips, 3, 4);
+            for (int i = 0; i < 2; i++) automat.StaviArtikal(grisine, 4, 1);
+            for (int i = 0; i < 6; i++) automat.StaviArtikal(kola, 4, 2);
+            for (int i = 0; i < 4; i++) automat.StaviArtikal(fanta, 4, 3);
+            for (int i = 0; i < 5; i++) automat.StaviArtikal(smoki, 4, 4);
 
             foreach (int apoen in Kasa.Apoeni)
             {
                 automat.StaviNovac(apoen, 5);
             }
-
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -213,11 +207,9 @@ namespace Samousluzni_Automat
                 return;
             }
 
-            // Rastavljamo string "12" na brojeve 1 i 2
             int polica = int.Parse(unetaSifra[0].ToString());
             int pozicija = int.Parse(unetaSifra[1].ToString());
 
-            // Pozivamo novu metodu koja prima dva int parametra
             lblPoruka.Text = automat.KupiArtikal(polica, pozicija);
 
             unetaSifra = "";

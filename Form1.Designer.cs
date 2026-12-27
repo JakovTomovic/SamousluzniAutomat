@@ -397,7 +397,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(409, 23);
             this.label2.TabIndex = 12;
-            this.label2.Text = "Odaberite novcanicu(klikom na nju):";
+            this.label2.Text = "Odaberite novcanicu klikom na nju:";
             // 
             // btnAdmin
             // 
